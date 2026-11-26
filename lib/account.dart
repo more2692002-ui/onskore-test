@@ -29,6 +29,7 @@ abstract interface class AccountService {
   Future<void> requestPasswordReset(String identifier);
   Future<void> resetPassword(String identifier, String code, String password);
   Future<void> signOut();
+  AccountSession updateSession({String? name, SubscriptionStatus? subscription});
 }
 
 class _MockAccount {
