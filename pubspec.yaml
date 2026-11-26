@@ -1,0 +1,27 @@
+name: onskore_batch_one
+description: Onskore local Flutter implementation, three audited batches.
+publish_to: none
+version: 1.0.0+4
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: 2.9.5
+  webview_flutter: 4.10.0
+  image_picker: 1.1.2
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo.png
+    - assets/demo.mp4
+
