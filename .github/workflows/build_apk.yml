@@ -1,0 +1,45 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Generate Android project files
+        run: flutter create --platforms=android --org com.onskore.app .
+
+      - name: Apply extracted app icons and splash branding
+        run: |
+          if [ -d "android_branding/res" ]; then
+            cp -r android_branding/res/* android/app/src/main/res/
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Onskore-Debug-APK
+          path: build/app/outputs/flutter-apk/app-debug.apk
